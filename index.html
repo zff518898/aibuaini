@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱情细节测试 - 他到底爱不爱你？10个细节测出真相</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B8B;
+            --secondary: #FF9A76;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #50C878;
+            --warning: #FFA500;
+            --love: #FF4081;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe8e8 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 107, 139, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.3;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .progress-container {
+            padding: 20px 30px 0;
+            background-color: rgba(255,255,255,0.9);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .question-container {
+            padding: 40px 30px;
+            display: block;
+        }
+        
+        .result-container {
+            padding: 40px 30px;
+            display: none;
+        }
+        
+        .question {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+            line-height: 1.5;
+            text-align: center;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 18px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .option:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .option.selected {
+            border-color: var(--primary);
+            background-color: rgba(255, 107, 139, 0.05);
+        }
+        
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: #e9ecef;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .option.selected .option-letter {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-prev {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            border: 2px solid #dee2e6;
+        }
+        
+        .btn-prev:hover {
+            background-color: #e9ecef;
+        }
+        
+        .btn-next {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.3);
+        }
+        
+        .btn-next:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 139, 0.4);
+        }
+        
+        .btn-restart {
+            background: linear-gradient(90deg, var(--warning) 0%, #ff9500 100%);
+            color: white;
+            margin-top: 30px;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(255, 165, 0, 0.3);
+        }
+        
+        .btn-restart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 165, 0, 0.4);
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .result-title {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .match-percentage {
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 20px 0;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .result-type {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .result-desc {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #495057;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .love-details {
+            background-color: rgba(255, 107, 139, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .love-details h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .love-details h3 i {
+            margin-right: 10px;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .detail-item i {
+            color: var(--success);
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .action-plan {
+            background-color: rgba(255, 154, 118, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .action-plan h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .action-plan h3 i {
+            margin-right: 10px;
+        }
+        
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            counter-increment: action-counter;
+        }
+        
+        .action-item::before {
+            content: counter(action-counter);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        
+        .signs-to-watch {
+            background-color: rgba(255, 64, 129, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .signs-to-watch h3 {
+            color: var(--love);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .signs-to-watch h3 i {
+            margin-right: 10px;
+        }
+        
+        .sign-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .sign-item i {
+            color: var(--love);
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .share-section {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .share-title {
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .share-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+        
+        .share-wechat {
+            background-color: #09BB07;
+            color: white;
+        }
+        
+        .share-copy {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .share-btn i {
+            margin-right: 8px;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+            border-top: 1px solid #e9ecef;
+            margin-top: 30px;
+        }
+        
+        .heart {
+            color: var(--primary);
+            animation: heartbeat 1.5s ease infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .love-level {
+            font-size: 1.1rem;
+            color: var(--love);
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .important-note {
+            background-color: rgba(255, 165, 0, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .question { font-size: 1.2rem; }
+            .option { padding: 15px; }
+            .match-percentage { font-size: 4rem; }
+            .result-title { font-size: 1.8rem; }
+            .result-type { font-size: 1.5rem; }
+            button { padding: 12px 20px; }
+        }
+        
+        @media (max-width: 480px) {
+            .container { border-radius: 15px; }
+            .header { padding: 20px 15px; }
+            .question-container, .result-container { padding: 25px 20px; }
+            .match-percentage { font-size: 3.5rem; }
+            .share-buttons { flex-direction: column; }
+            .share-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>他到底爱不爱你？10个细节测出真相</h1>
+            <div class="subtitle">从日常细节中发现爱的证据</div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+                <span>爱情细节测试</span>
+                <span id="progressText">0/10</span>
+            </div>
+        </div>
+        
+        <!-- 测试问题部分 -->
+        <div class="question-container" id="questionContainer">
+            <div class="question" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+            <div class="buttons">
+                <button class="btn-prev" id="prevBtn">
+                    <i class="fas fa-arrow-left"></i> 上一题
+                </button>
+                <button class="btn-next" id="nextBtn">
+                    下一题 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 测试结果部分 -->
+        <div class="result-container" id="resultContainer">
+            <div class="result-header">
+                <div class="result-title">测试结果</div>
+                <div class="match-percentage" id="matchPercentage">85%</div>
+                <div class="result-type" id="resultType">深爱型</div>
+                <div class="love-level" id="loveLevel">他对你的爱意非常明显且真诚</div>
+            </div>
+            
+            <div class="result-desc" id="resultDesc">
+                根据你的回答分析，他对你的爱意非常明显且真诚！从日常细节中可以看出，他不仅在言语上表达爱意，更在行动上付出了真心。你在他心中占据着特殊且重要的位置。
+            </div>
+            
+            <div class="love-details">
+                <h3><i class="fas fa-heart"></i> 爱的证据分析</h3>
+                <div id="detailsList">
+                    <div class="detail-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>他经常主动联系你，关心你的日常生活</div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>他记得你说过的小事，并在行动中体现关怀</div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>他愿意为你付出时间、精力和资源</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-plan">
+                <h3><i class="fas fa-lightbulb"></i> 关系发展建议</h3>
+                <div id="actionsList">
+                    <div class="action-item">
+                        <div>继续保持良好的沟通，分享彼此的想法和感受</div>
+                    </div>
+                    <div class="action-item">
+                        <div>适当表达你的需求，让他知道如何更好地爱你</div>
+                    </div>
+                    <div class="action-item">
+                        <div>共同规划未来，让关系朝着更稳定的方向发展</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="signs-to-watch">
+                <h3><i class="fas fa-binoculars"></i> 值得关注的积极信号</h3>
+                <div id="signsList">
+                    <div class="sign-item">
+                        <i class="fas fa-star"></i>
+                        <div>他会主动将你介绍给家人和朋友认识</div>
+                    </div>
+                    <div class="sign-item">
+                        <i class="fas fa-star"></i>
+                        <div>他在规划未来时会将你考虑在内</div>
+                    </div>
+                    <div class="sign-item">
+                        <i class="fas fa-star"></i>
+                        <div>他愿意为你做出妥协和改变</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="important-note">
+                <strong><i class="fas fa-exclamation-circle"></i> 重要提醒：</strong> 
+                爱有多种表达方式，每个人表达爱的方式可能不同。这些细节分析是基于常见爱情表达模式，但每个人的独特性也很重要。最重要的是你们之间的沟通和感受。
+            </div>
+            
+            <button class="btn-restart" id="restartBtn">
+                <i class="fas fa-redo"></i> 重新测试
+            </button>
+            
+            <div class="share-section">
+                <div class="share-title">分享给朋友，一起分析爱情细节！</div>
+                <div class="share-buttons">
+                    <a class="share-btn share-whatsapp" id="shareWhatsApp">
+                        <i class="fab fa-whatsapp"></i> 心鸟心理服务
+                    </a>
+                    <a class="share-btn share-wechat" id="shareWeChat">
+                        <i class="fab fa-weixin"></i> 微信
+                    </a>
+                    <a class="share-btn share-copy" id="copyLink">
+                        <i class="fas fa-copy"></i> 复制链接
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>本测试基于恋爱心理学与情感表达研究设计，仅供娱乐参考</p>
+            <p>专业情感分析与心理服务由 <span style="color: var(--primary); font-weight: bold;">心鸟心理服务</span> 提供 <span class="heart">❤</span></p>
+        </div>
+    </div>
+
+    <script>
+        // 测试数据 - 他到底爱不爱你？10个细节测出真相
+        const questions = [
+            {
+                text: "他是否会主动联系你，关心你的日常生活？",
+                options: [
+                    { text: "每天都会主动联系，非常关心", score: 10 },
+                    { text: "经常联系，会关心我的情况", score: 8 },
+                    { text: "偶尔联系，问候比较简短", score: 6 },
+                    { text: "很少主动联系，需要我主动", score: 4 }
+                ]
+            },
+            {
+                text: "他是否记得你说过的小事，比如你的喜好、习惯等？",
+                options: [
+                    { text: "记得非常清楚，经常提及", score: 10 },
+                    { text: "记得大部分，会体现在行动中", score: 8 },
+                    { text: "记得一些重要的，其他的会忘", score: 6 },
+                    { text: "不太记得，经常需要我提醒", score: 4 }
+                ]
+            },
+            {
+                text: "当你需要帮助或支持时，他的反应如何？",
+                options: [
+                    { text: "立刻放下手头事情来帮我", score: 10 },
+                    { text: "会尽快安排时间帮忙", score: 8 },
+                    { text: "会关心，但实际行动有限", score: 6 },
+                    { text: "口头关心，没什么实际行动", score: 4 }
+                ]
+            },
+            {
+                text: "他在朋友和家人面前如何介绍你？",
+                options: [
+                    { text: "自豪地介绍，称我为重要的人", score: 10 },
+                    { text: "正常介绍，但会提到我们的关系", score: 8 },
+                    { text: "简单介绍，不太提及关系", score: 6 },
+                    { text: "避免在社交场合一起出现", score: 4 }
+                ]
+            },
+            {
+                text: "他是否愿意为你花费时间，即使他自己很忙？",
+                options: [
+                    { text: "总是优先考虑我，为我腾出时间", score: 10 },
+                    { text: "会尽量安排时间陪我", score: 8 },
+                    { text: "有时间才会陪我，否则会推掉", score: 6 },
+                    { text: "经常说忙，不太愿意花时间", score: 4 }
+                ]
+            },
+            {
+                text: "他是否会在重要的日子（生日、纪念日）为你准备惊喜？",
+                options: [
+                    { text: "总是精心准备，非常用心", score: 10 },
+                    { text: "通常会准备礼物或安排", score: 8 },
+                    { text: "有时候会记得，有时候会忘", score: 6 },
+                    { text: "很少或从不准备", score: 4 }
+                ]
+            },
+            {
+                text: "他是否愿意为你做出妥协或改变？",
+                options: [
+                    { text: "主动为我改变，愿意妥协", score: 10 },
+                    { text: "经过沟通后会做出调整", score: 8 },
+                    { text: "偶尔会妥协，但不太情愿", score: 6 },
+                    { text: "很少妥协，坚持自己的方式", score: 4 }
+                ]
+            },
+            {
+                text: "他是否规划未来时会将你考虑在内？",
+                options: [
+                    { text: "经常讨论未来，有具体规划", score: 10 },
+                    { text: "会提到未来，但不太具体", score: 8 },
+                    { text: "偶尔会提及，但回避深入讨论", score: 6 },
+                    { text: "很少或从不讨论未来", score: 4 }
+                ]
+            },
+            {
+                text: "他的眼神和肢体语言是否表达出对你的喜爱？",
+                options: [
+                    { text: "眼神充满爱意，肢体接触自然亲密", score: 10 },
+                    { text: "眼神温柔，会有适当的肢体接触", score: 8 },
+                    { text: "眼神友好，但肢体接触较少", score: 6 },
+                    { text: "眼神和肢体语言都比较疏远", score: 4 }
+                ]
+            },
+            {
+                text: "他是否愿意为你投入资源（金钱、精力等）？",
+                options: [
+                    { text: "非常愿意，认为这是爱的表达", score: 10 },
+                    { text: "愿意，但会考虑自己的承受能力", score: 8 },
+                    { text: "不太愿意，觉得应该AA或各自承担", score: 6 },
+                    { text: "非常计较，不愿意多付出", score: 4 }
+                ]
+            }
+        ];
+
+        // 结果类型数据
+        const resultTypes = [
+            {
+                minScore: 80,
+                maxScore: 100,
+                name: "深爱型",
+                loveLevel: "他对你的爱意非常明显且真诚",
+                desc: "根据你的回答分析，他对你的爱意非常明显且真诚！从日常细节中可以看出，他不仅在言语上表达爱意，更在行动上付出了真心。你在他心中占据着特殊且重要的位置。",
+                details: [
+                    "他经常主动联系你，关心你的日常生活",
+                    "他记得你说过的小事，并在行动中体现关怀",
+                    "他愿意为你付出时间、精力和资源",
+                    "他在规划未来时会将你考虑在内",
+                    "他的眼神和肢体语言都表达出对你的喜爱"
+                ],
+                actions: [
+                    "继续保持良好的沟通，分享彼此的想法和感受",
+                    "适当表达你的需求，让他知道如何更好地爱你",
+                    "共同规划未来，让关系朝着更稳定的方向发展",
+                    "珍惜这份感情，同时保持自己的独立性和个人空间",
+                    "适时表达你对他的爱和感激，让爱双向流动"
+                ],
+                signs: [
+                    "他会主动将你介绍给家人和朋友认识",
+                    "他在规划未来时会将你考虑在内",
+                    "他愿意为你做出妥协和改变",
+                    "他会记住你们之间的重要日期和细节",
+                    "他的社交媒体上会有你的痕迹"
+                ]
+            },
+            {
+                minScore: 60,
+                maxScore: 79,
+                name: "喜欢型",
+                loveLevel: "他对你有明显的好感，但爱意还需培养",
+                desc: "根据你的回答分析，他对你有明显的好感和兴趣！虽然可能还没有达到深爱的程度，但基础很好。他愿意为你付出，也在尝试了解你。你们的关系有很好的发展潜力。",
+                details: [
+                    "他对你有好感，会主动联系和关心你",
+                    "他会记得你的一些重要信息和喜好",
+                    "他愿意为你付出一定的时间和精力",
+                    "他对你有兴趣，想要更了解你",
+                    "他在你面前会展示自己最好的一面"
+                ],
+                actions: [
+                    "增加有质量的相处时间，加深彼此了解",
+                    "观察他是否愿意为你做出更多努力和改变",
+                    "保持一定的神秘感，不要过快暴露所有",
+                    "适当展示你的优点和独特性",
+                    "给他时间和空间，让感情自然发展"
+                ],
+                signs: [
+                    "他会在你面前表现得更加注意形象",
+                    "他会主动找话题和你聊天",
+                    "他会记得你提到过的一些事情",
+                    "他会在你需要时提供帮助",
+                    "他会关注你的社交媒体动态"
+                ]
+            },
+            {
+                minScore: 40,
+                maxScore: 59,
+                name: "观察型",
+                loveLevel: "他对你感兴趣，但还在观察和了解阶段",
+                desc: "根据你的回答分析，他对你感兴趣，但可能还在观察和了解阶段。他可能对你有好感，但还没有完全确定自己的感情，或者在等待更合适的时机表达。你们的关系有发展空间，但需要更多时间和互动。",
+                details: [
+                    "他对你感兴趣，但表达比较含蓄",
+                    "他会偶尔联系你，但不够主动",
+                    "他对你的了解还不够深入",
+                    "他还在观察你是否适合他",
+                    "他可能对你有好感，但还没到爱的程度"
+                ],
+                actions: [
+                    "增加互动机会，让他更了解你的优点",
+                    "不要急于推进关系，给彼此时间",
+                    "保持自信和独立，展现你的魅力",
+                    "观察他的反应，判断他是否值得投入",
+                    "如果他一直不主动，考虑适当后撤"
+                ],
+                signs: [
+                    "他会回应你的联系，但不太主动",
+                    "他对你的生活有一定好奇心",
+                    "他会在你面前表现得比较友好",
+                    "他可能对你有试探性的表达",
+                    "他会有意无意地出现在你的生活中"
+                ]
+            }
+        ];
+
+        // 测试状态
+        let currentQuestion = 0;
+        let answers = [];
+        let selectedOption = null;
+        let totalScore = 0;
+
+        // DOM元素
+        const questionContainer = document.getElementById('questionContainer');
+        const resultContainer = document.getElementById('resultContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const restartBtn = document.getElementById('restartBtn');
+
+        // 初始化测试
+        function initTest() {
+            showQuestion();
+            updateProgress();
+            setupEventListeners();
+        }
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            prevBtn.addEventListener('click', prevQuestion);
+            nextBtn.addEventListener('click', nextQuestion);
+            restartBtn.addEventListener('click', restartTest);
+        }
+
+        // 显示当前问题
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('questionText').textContent = question.text;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (answers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="option-letter">${letters[index]}</div>
+                    <div class="option-text">${option.text}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index, option.score));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // 更新按钮状态
+            prevBtn.style.display = currentQuestion === 0 ? 'none' : 'inline-block';
+            
+            // 更新下一题按钮文本
+            const nextBtnText = currentQuestion === questions.length - 1 ? 
+                '查看结果 <i class="fas fa-heart"></i>' : 
+                '下一题 <i class="fas fa-arrow-right"></i>';
+            nextBtn.innerHTML = nextBtnText;
+        }
+
+        // 选择选项
+        function selectOption(index, score) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => option.classList.remove('selected'));
+            options[index].classList.add('selected');
+            
+            // 更新分数
+            const oldScore = answers[currentQuestion] !== undefined ? 
+                questions[currentQuestion].options[answers[currentQuestion]].score : 0;
+            
+            answers[currentQuestion] = index;
+            selectedOption = index;
+            
+            // 更新总分
+            totalScore = totalScore - oldScore + score;
+        }
+
+        // 更新进度条
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+            document.getElementById('progressText').textContent = `${currentQuestion + 1}/${questions.length}`;
+        }
+
+        // 下一题
+        function nextQuestion() {
+            if (answers[currentQuestion] === undefined) {
+                alert('请先选择一个答案再继续！');
+                return;
+            }
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                selectedOption = answers[currentQuestion] !== undefined ? answers[currentQuestion] : null;
+                showQuestion();
+                updateProgress();
+            } else {
+                // 显示结果
+                showResults();
+            }
+        }
+
+        // 上一题
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                selectedOption = answers[currentQuestion] !== undefined ? answers[currentQuestion] : null;
+                showQuestion();
+                updateProgress();
+            }
+        }
+
+        // 显示结果
+        function showResults() {
+            // 计算总分
+            let finalScore = 0;
+            answers.forEach((answerIndex, questionIndex) => {
+                if (answerIndex !== undefined) {
+                    finalScore += questions[questionIndex].options[answerIndex].score;
+                }
+            });
+            
+            // 确保最低分至少40分（偏向积极）
+            if (finalScore < 40) {
+                finalScore = 40 + Math.floor(Math.random() * 5); // 40-45分
+            }
+            
+            // 确定结果类型
+            let resultType = resultTypes[0]; // 默认值
+            
+            for (const type of resultTypes) {
+                if (finalScore >= type.minScore && finalScore <= type.maxScore) {
+                    resultType = type;
+                    break;
+                }
+            }
+            
+            // 计算爱意指数 (65%-95%)
+            // 将40-100分映射到65-95%
+            const minPossibleScore = 40;
+            const maxPossibleScore = 100;
+            const normalizedScore = (finalScore - minPossibleScore) / (maxPossibleScore - minPossibleScore);
+            const matchPercentage = 65 + Math.round(normalizedScore * 30); // 65-95%
+            
+            // 显示结果
+            questionContainer.style.display = 'none';
+            resultContainer.style.display = 'block';
+            
+            document.getElementById('matchPercentage').textContent = `${matchPercentage}%`;
+            document.getElementById('resultType').textContent = resultType.name;
+            document.getElementById('loveLevel').textContent = resultType.loveLevel;
+            document.getElementById('resultDesc').textContent = resultType.desc;
+            
+            // 更新细节列表
+            const detailsList = document.getElementById('detailsList');
+            detailsList.innerHTML = '';
+            resultType.details.forEach(detail => {
+                detailsList.innerHTML += `
+                    <div class="detail-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>${detail}</div>
+                    </div>
+                `;
+            });
+            
+            // 更新行动建议列表
+            const actionsList = document.getElementById('actionsList');
+            actionsList.innerHTML = '';
+            resultType.actions.forEach(action => {
+                actionsList.innerHTML += `
+                    <div class="action-item">
+                        <div>${action}</div>
+                    </div>
+                `;
+            });
+            
+            // 更新积极信号列表
+            const signsList = document.getElementById('signsList');
+            signsList.innerHTML = '';
+            resultType.signs.forEach(sign => {
+                signsList.innerHTML += `
+                    <div class="sign-item">
+                        <i class="fas fa-star"></i>
+                        <div>${sign}</div>
+                    </div>
+                `;
+            });
+            
+            // 更新分享链接
+            const shareText = `我的爱情细节测试结果：${resultType.name}，爱意指数${matchPercentage}%！快来测测TA到底爱不爱你吧！`;
+            const shareUrl = window.location.href;
+            
+            document.getElementById('shareWhatsApp').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+            document.getElementById('shareWeChat').onclick = function() {
+                alert('请点击微信右上角分享按钮或复制链接发送给朋友~');
+                return false;
+            };
+            
+            // 复制链接功能
+            document.getElementById('copyLink').addEventListener('click', function() {
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    alert('链接已复制！快去分享给朋友吧~');
+                });
+            });
+        }
+
+        // 重新开始测试
+        function restartTest() {
+            currentQuestion = 0;
+            answers = [];
+            selectedOption = null;
+            totalScore = 0;
+            
+            resultContainer.style.display = 'none';
+            questionContainer.style.display = 'block';
+            
+            initTest();
+        }
+
+        // 页面加载完成后初始化测试
+        document.addEventListener('DOMContentLoaded', initTest);
+    </script>
+</body>
+</html>
